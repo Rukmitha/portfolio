@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rukmitha Gutta — AI & Data Science Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Portfolio of Rukmitha Gutta - B.Tech CSE (AI&DS). Projects: Beauty Score Prediction, Reelify."/>
+  <style>
+    :root{
+      --bg:#071022;
+      --card:#0d1724;
+      --muted:#9aa4b2;
+      --accent:#8b6bff;
+      --accent-2:#00e0ff;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      scroll-behavior: smooth;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:
+      radial-gradient(900px 400px at 10% 10%, rgba(139,107,255,0.06), transparent 8%),
+      radial-gradient(600px 300px at 90% 90%, rgba(0,224,255,0.03), transparent 10%),
+      var(--bg);
+      color:#e6eef8; -webkit-font-smoothing:antialiased;}
+    .container{max-width:1100px;margin:40px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Poppins';color:#071126;box-shadow:0 6px 24px rgba(139,107,255,0.08);}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-weight:600;transition:color .25s ease}
+    nav a:hover{color:var(--accent)}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;margin-top:24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:26px;box-shadow:0 10px 40px rgba(2,6,23,0.75);opacity:0;transform:translateY(18px);transition:all 700ms cubic-bezier(.2,.9,.3,1);}
+    .card.in-view{opacity:1;transform:none}
+    h1{font-family:'Poppins';font-size:34px;margin:0 0 6px;letter-spacing:0.2px}
+    .tagline{color:var(--accent);font-weight:700}
+    .lead{color:var(--muted);margin:0 0 14px}
+    .meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;margin-top:6px}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-weight:700}
+    .cta{display:flex;gap:10px;margin-top:14px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071126;padding:10px 14px;border-radius:12px;font-weight:700;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .22s, box-shadow .22s}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .skill{background:var(--glass);padding:8px 12px;border-radius:999px;font-weight:600;color:var(--muted);font-size:13px;transition:transform .18s, background .18s}
+    .skill:hover{transform:translateY(-4px);background:linear-gradient(90deg, rgba(139,107,255,0.12), rgba(0,224,255,0.06));}
+    .profile-card{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;padding:18px}
+    .avatar{width:260px;height:260px;border-radius:50%;overflow:visible;display:block;margin:6px auto 4px;transform:translateY(8px);transition:transform .6s cubic-bezier(.2,.9,.3,1);}
+    .avatar.in-view{transform:none;opacity:1}
+    .section-title{margin-top:26px;font-family:'Poppins';font-size:20px}
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+    .project{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);transition:transform .28s, box-shadow .28s;transform:translateY(6px);}
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .project h3{margin:8px 0 6px}
+    .project p{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+    footer{margin-top:34px;text-align:center;color:var(--muted);padding:18px 0}
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} .projects{grid-template-columns:1fr} .two-col{grid-template-columns:1fr} nav{display:none} .avatar{width:200px;height:200px} }
+    .accent-blob{position:fixed;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;filter:blur(70px);background:linear-gradient(45deg,var(--accent),var(--accent-2));opacity:0.12;pointer-events:none;transform:translateY(0);animation:float 8s ease-in-out infinite;}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+    /* subtle fade-up for staggered elements */ 
+    .fade-delay-1{transition-delay:80ms} .fade-delay-2{transition-delay:160ms} .fade-delay-3{transition-delay:240ms} .fade-delay-4{transition-delay:320ms}
+  </style>
+</head>
+<body>
+  <div class="accent-blob" aria-hidden="true"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">RG</div>
+        <div>
+          <div style="font-weight:800">Rukmitha Gutta</div>
+          <div style="font-size:13px;color:var(--muted)">B.Tech CSE (AI &amp; DS) • ML | NLP | Computer Vision</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="about">
+      <div class="card fade-delay-1">
+        <h1>Hi — I’m <span class="tagline">Rukmitha</span>.</h1>
+        <div style="margin-top:6px;font-weight:600;color:var(--muted)">AI & Data Science Enthusiast — Turning data into impact</div>
+        <p class="lead">I build ML models and automation tools focused on computer vision and NLP. I enjoy feature engineering, model tuning and shipping user-facing tools.</p>
+
+        <div class="meta">
+          <div class="tag">CGPA: 8.92/10</div>
+          <div class="muted">•</div>
+          <div class="muted">Shri Vishnu Engineering College for Women</div>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="#contact">Hire / Collaborate</a>
+          <a class="btn ghost" href="resume.pdf" target="_blank">Download Resume</a>
+        </div>
+
+        <div style="margin-top:16px" class="fade-delay-2">
+          <div class="skills">
+            <div class="skill">Python</div>
+            <div class="skill">Java</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Machine Learning</div>
+            <div class="skill">Deep Learning</div>
+            <div class="skill">NLP</div>
+            <div class="skill">OpenCV</div>
+            <div class="skill">Tableau</div>
+            <div class="skill">HTML / CSS / JS</div>
+          </div>
+        </div>
+
+        <div class="section-title fade-delay-3">About</div>
+        <p class="muted" style="margin-top:8px">I’m pursuing B.Tech in CSE (AI &amp; DS). I build models (regression/classification) and automation tools — like Reelify, which shortens long videos into captioned social reels.</p>
+      </div>
+
+      <aside class="card profile-card fade-delay-4">
+        <img src="profile.png" alt="Rukmitha" class="avatar" loading="lazy">
+        <h3 style="margin:8px 0 4px">Quick facts</h3>
+        <p class="muted" style="margin:0 0 8px">Internships: Deloitte (Forage) • BCGX (Forage) • AI - APT PATH</p>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <a class="btn" href="mailto:rukmithagutta@gmail.com">Email</a>
+          <a class="btn ghost" href="https://github.com/Rukmitha" target="_blank">GitHub</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects">
+      <div class="section-title">Selected Projects</div>
+      <div class="projects">
+        <div class="project card">
+          <h3>Beauty Score Prediction</h3>
+          <p class="muted">Built a regression model to predict beauty scores from facial landmarks. Used TensorFlow, Keras, Scikit-learn, OpenCV and pandas. Improved prediction accuracy by ~15% with feature engineering and hyperparameter tuning.</p>
+          <p style="margin-top:8px"><strong>Tech:</strong> Python • TensorFlow • Keras • OpenCV • Scikit-learn</p>
+        </div>
+
+        <div class="project card">
+          <h3>Reelify — Video → Social Reels</h3>
+          <p class="muted">A tool to convert long videos into short, captioned social media reels. Integrated MoviePy, FFmpeg, OpenCV, Streamlit and Whisper to automate editing and captioning—reducing manual edit time by ~70%.</p>
+          <p style="margin-top:8px"><strong>Tech:</strong> Python • MoviePy • OpenCV • Whisper • Streamlit</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" style="margin-top:18px">
+      <div class="two-col">
+        <div class="card">
+          <div class="section-title">Education</div>
+          <p style="margin-top:10px" class="muted"><strong>B.Tech — CSE (AI &amp; DS)</strong><br>Shri Vishnu Engineering College for Women — CGPA: 8.92/10 (Expected 2026)</p>
+          <p class="muted"><strong>Intermediate — MPC</strong><br>Sri Chaitanya Junior College — 96.1% (2020-2022)</p>
+        </div>
+        <div class="card">
+          <div class="section-title">Internships &amp; Certifications</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>Deloitte — Data Analytics Virtual Job Simulation (Forage)</li>
+            <li>BCGX — Data Science Virtual Job Simulation (Forage)</li>
+            <li>AI - APT PATH — Worked on Reelify</li>
+            <li>Courses: NPTEL (Python), EdX Harvard (Data Science)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <div class="section-title">Contact</div>
+      <div class="card" style="margin-top:10px">
+        <p class="muted">Email: <a style="color:var(--accent)" href="mailto:rukmithagutta@gmail.com">rukmithagutta@gmail.com</a></p>
+        <p class="muted">Phone: +91 6300687673</p>
+        <p class="muted">LinkedIn: <a style="color:var(--accent)" href="https://www.linkedin.com/in/gutta-rukmitha-310688252" target="_blank">Rukmitha on LinkedIn</a></p>
+        <p class="muted">GitHub: <a style="color:var(--accent)" href="https://github.com/Rukmitha" target="_blank">github.com/Rukmitha</a></p>
+        <p class="muted">LeetCode: <a style="color:var(--accent)" href="https://leetcode.com/u/Rukmitha/" target="_blank">leetcode.com/u/Rukmitha</a></p>
+        <div style="margin-top:12px">
+          <a class="btn" href="mailto:rukmithagutta@gmail.com">Send an email</a>
+          <a class="btn ghost" href="resume.pdf" target="_blank">View Resume</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © {" + str(2025) + " }, Rukmitha Gutta — Built with care
+    </footer>
+  </div>
+
+  <script>
+    // IntersectionObserver to trigger in-view animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.card, .avatar').forEach(el => observer.observe(el));
+
+    // small nav smooth highlight (optional)
+    document.querySelectorAll('nav a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        document.querySelectorAll('nav a').forEach(x => x.style.opacity = 1);
+        a.style.opacity = 1;
+      });
+    });
+  </script>
+</body>
+</html>
